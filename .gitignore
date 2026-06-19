@@ -6,3 +6,5 @@ node_modules/
 
 # User settings — contains API keys, stored server-side
 settings.json
+
+.env.local.nfs-backup
