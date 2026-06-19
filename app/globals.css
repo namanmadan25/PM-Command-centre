@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light mode — clean white palette */
+    --bg:            #FFFFFF;
+    --surface-1:     #F9FAFB;
+    --surface-2:     #F3F4F6;
+    --surface-3:     #E5E7EB;
+    --surface-hover: #F1F2F4;
+    --border:        rgba(0, 0, 0, 0.08);
+    --border-strong: rgba(0, 0, 0, 0.15);
+
+    /* Text */
+    --text-1:  #111827;
+    --text-2:  #6B7280;
+    --text-3:  #9CA3AF;
+    --text-inv:#FFFFFF;
+
+    /* Accent — PvZ 2 green */
+    --accent:         #16A34A;
+    --accent-hover:   #15803D;
+    --accent-dim:     rgba(22, 163, 74, 0.08);
+    --accent-border:  rgba(22, 163, 74, 0.25);
+    --accent-text:    #166534;
+
+    /* Semantic */
+    --green:       #16A34A;
+    --green-dim:   rgba(22, 163, 74, 0.08);
+    --green-text:  #166534;
+    --red:         #DC2626;
+    --red-dim:     rgba(220, 38, 38, 0.06);
+    --red-text:    #991B1B;
+    --amber:       #D97706;
+    --amber-dim:   rgba(217, 119, 6, 0.06);
+    --amber-text:  #92400E;
+
+    /* shadcn compat */
+    --background:           0 0% 100%;
+    --foreground:           222 47% 11%;
+    --card:                 210 20% 98%;
+    --card-foreground:      222 47% 11%;
+    --popover:              0 0% 100%;
+    --popover-foreground:   222 47% 11%;
+    --primary:              142 71% 45%;
+    --primary-foreground:   0 0% 100%;
+    --secondary:            210 20% 96%;
+    --secondary-foreground: 222 47% 30%;
+    --muted:                210 20% 96%;
+    --muted-foreground:     215 16% 47%;
+    --accent:               #16A34A;
+    --accent-foreground:    222 47% 11%;
+    --destructive:          0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border:               rgba(0, 0, 0, 0.08);
+    --input:                214 32% 91%;
+    --ring:                 142 71% 45%;
+    --radius:               0.5rem;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { font-size: 14px; }
+  body {
+    background: var(--bg);
+    color: var(--text-1);
+    font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Thin scrollbars */
+  ::-webkit-scrollbar           { width: 3px; height: 3px; }
+  ::-webkit-scrollbar-track     { background: transparent; }
+  ::-webkit-scrollbar-thumb     { background: rgba(0,0,0,0.12); border-radius: 9px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.22); }
+
+  /* Selection */
+  ::selection { background: rgba(22,163,74,0.18); color: #111827; }
+}
+
+@layer utilities {
+  /* Surfaces */
+  .surface-1 { background: var(--surface-1); }
+  .surface-2 { background: var(--surface-2); }
+  .surface-3 { background: var(--surface-3); }
+
+  /* Borders */
+  .border-subtle { border: 1px solid var(--border); }
+  .border-strong { border: 1px solid var(--border-strong); }
+
+  /* Text */
+  .text-primary   { color: var(--text-1); }
+  .text-secondary { color: var(--text-2); }
+  .text-tertiary  { color: var(--text-3); }
+  .text-accent    { color: var(--accent-text); }
+
+  /* Accent fills */
+  .bg-accent-dim  { background: var(--accent-dim); }
+
+  /* Focus ring */
+  .focus-ring { outline: none; box-shadow: 0 0 0 2px var(--accent-border); }
+
+  /* Row hover — exact Linear table rows */
+  .row-hover:hover { background: var(--surface-hover); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 0.3; }
+}
